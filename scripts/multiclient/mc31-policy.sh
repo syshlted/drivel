@@ -3,8 +3,8 @@
 #
 #   scripts/multiclient/mc31-policy.sh -d RIGDIR [-m "MODE..."] [-r REPO] [-o OUT]
 #
-# The live check for the conflict policy (CLAUDE.md "Conflict policy", DESIGN.md
-# §6). MC-31's interleaving, made deterministic with a pause rather than a race:
+# The live check for the conflict policy (.claude/rules/conflicts.md "Conflict
+# policy", DESIGN.md §6). MC-31's interleaving, made deterministic with a pause rather than a race:
 # two eager clients hold one synced file, both are paused, each edits it, c1 is
 # resumed and pushes, then c2 is resumed and meets c1's version as the loser of
 # its own push — or c2's pull meets c1's version first and decides by mtime.

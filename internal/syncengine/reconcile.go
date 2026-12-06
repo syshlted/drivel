@@ -709,8 +709,9 @@ func (d *Downloader) applyPage(ctx context.Context, sw state.Sweep, files []prov
 // deletes. So the sweep makes the provider's own choice: the most recently
 // modified stands, as gdrive's lookupChildLocked picks it, and the others are
 // reported, once per path per sweep. Nothing is mitigated beyond that, on
-// purpose (CLAUDE.md, "Path resolution"): which sibling should win is the
-// user's to decide, and the log line is how they are told there is a choice.
+// purpose (.claude/rules/gdrive.md, "Path resolution"): which sibling should
+// win is the user's to decide, and the log line is how they are told there is
+// a choice.
 //
 // Directories are always applied — applying one is a mkdir, and two folders of
 // one name merge locally whatever this does — but still reported.

@@ -600,7 +600,7 @@ composite RoundTripper (HTTP/3 → HTTP/2)   // internal/transport
 This ordering is why transport is settled before the OAuth work in M2.
 
 Ops note: quic-go wants a larger UDP receive buffer on Linux (`sysctl
-net.core.rmem_max`); otherwise it logs a warning. Documented in CLAUDE.md.
+net.core.rmem_max`); otherwise it logs a warning. Documented in AGENTS.md.
 
 ### 2.7 Mount frontend (backend seam) & in-place mode
 The FUSE code is quarantined behind a small **mount-backend seam**
@@ -1247,7 +1247,7 @@ never blocks today (it reads the old inode at local speed until the atomic flip)
 whereas streaming would force reads to either block until the stream reaches their
 offset — worse, since FUSE readahead issues parallel reads ahead of the cursor — or
 expose inconsistent half-old/half-new content and forfeit the crash-safe guarantee.
-It also breaks the provider-agnostic FS layer (§2.7, CLAUDE.md), since the read path
+It also breaks the provider-agnostic FS layer (§2.7, AGENTS.md), since the read path
 would have to call the provider on a cache miss. Freshness lag (how soon a remote
 edit becomes visible) is bounded by download time and is addressed by download
 *scheduling* (start-on-event, prioritization, parallel pulls), not by read-through.
@@ -2893,7 +2893,7 @@ are both lossy and racy.
      known confirmation-of-file attack. If M11 and M12 are ever stacked, the honest
      default is dedup within one key holder's data only.
    - *Key handling collides with an existing rule.* `drivel mount` is
-     non-interactive by design (CLAUDE.md; it must never prompt on stdin), so the
+     non-interactive by design (the `cli` brief; it must never prompt on stdin), so the
      passphrase cannot be prompted at mount time. That means a keyfile with
      enforced 0600 through `gauth.writeSecret`, an agent, or the OS keyring — and
      `login` is the interactive command where a passphrase *may* be entered.

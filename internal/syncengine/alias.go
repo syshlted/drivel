@@ -25,12 +25,13 @@ import (
 // sent foo.txt's content to the remote Foo.txt. Two remote folders differing in
 // case merged into one local one.
 //
-// The project's rule for this (CLAUDE.md, the MC-30 same-name siblings, of
-// which this is the third route) is to detect and report, not to emulate a
-// case-sensitive namespace: which of the two names should exist here is the
-// user's call. What is not anybody's call is writing one file's bytes into
-// another's, so the pull refuses to apply a remote path that would land on a
-// local entry stored under a different name, and says which one.
+// The project's rule for this (.claude/rules/platforms.md rule 3, the MC-30
+// same-name siblings, of which this is the third route) is to detect and
+// report, not to emulate a case-sensitive namespace: which of the two names
+// should exist here is the user's call. What is not anybody's call is writing
+// one file's bytes into another's, so the pull refuses to apply a remote path
+// that would land on a local entry stored under a different name, and says
+// which one.
 
 // Folding is what a backing filesystem treats as one name.
 type Folding struct {

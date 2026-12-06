@@ -43,17 +43,20 @@ mounting it, so editing the manual changes the site without anyone touching
 | [Multi-client test plan](multiclient-test-plan.md) | The fleet-convergence campaign and its rig. |
 | [The website](website.md) | How `syshlted.github.io/drivel` is built, why it mounts `docs/user/` instead of copying it, and what generates its images. |
 
-## The two documents that are not here
+## The documents that are not here
 
-`DESIGN.md` and `CLAUDE.md`, both at the repo root, are **internal working
+`DESIGN.md` and `AGENTS.md`, both at the repo root, are **internal working
 documents** rather than published documentation. `DESIGN.md` is the long-form
 architectural record — every decision, its alternatives, and why they lost — and
 the pages here cite it by section (`DESIGN.md §4`) when you need the argument
-behind a rule rather than the rule. `CLAUDE.md` is the conventions file the
-repo's agents and contributors work from.
+behind a rule rather than the rule. `AGENTS.md` is the conventions file the
+repo's agents and contributors work from: what is true for every component, plus
+a map. What is true for one component is in that component's brief in
+`.claude/rules/`, which Claude Code loads when a file the brief covers is opened.
+`CLAUDE.md` only imports `AGENTS.md`.
 
-Neither is maintained to the standard of the two published collections. Read them
-for reasoning, not for interface documentation.
+None of them is maintained to the standard of the two published collections. Read
+them for reasoning, not for interface documentation.
 
 ## Layout
 

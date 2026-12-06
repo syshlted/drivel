@@ -36,6 +36,7 @@ break, how to add a provider, and how to build and test.
 **[project/](project/)** holds repo housekeeping: [publishing](project/publishing.md)
 to pkg.go.dev and [marketing copy](project/marketing.md).
 
-`DESIGN.md` and `CLAUDE.md` at the repo root are internal working documents — the
-long-form architectural record and the agent/contributor conventions. They are not
-part of either collection above and are not maintained as published documentation.
+`DESIGN.md` and `AGENTS.md` at the repo root, and the component briefs in
+`.claude/rules/`, are internal working documents — the long-form architectural
+record and the agent/contributor conventions. They are not part of either
+collection above and are not maintained as published documentation.
