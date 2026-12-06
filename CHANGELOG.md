@@ -13,6 +13,15 @@ from source with `make build`.
 
 ## Unreleased
 
+### Building needs Go 1.27.4 — 2026-12-06
+
+Go 1.27.4 fixes a crash in Go's HTTP server
+([GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859)), which Drivel uses for its
+control socket, the `drivel login` callback and `-pprof`. OpenTelemetry, which
+the Google Drive client pulls in, moves to v1.47.0 for
+[GO-2026-6974](https://pkg.go.dev/vuln/GO-2026-6974). Builds download the new Go
+for you as before, unless `GOTOOLCHAIN=local` is set.
+
 ### `drivel version` — 2026-10-23
 
 `drivel version` (or `drivel --version`) prints which version you have, the commit
