@@ -162,7 +162,13 @@ func TestZshEscapesDescriptions(t *testing.T) {
 // terminal escapes.
 //
 // No sleep between the TAB and the ^X: ZLE handles keys in order, so completion
-// has finished by the time the dump widget runs.
+// has finished by the time the dump widget runs. KEYTIMEOUT=1 because ^X is a
+// prefix key, and ZLE otherwise waits 0.4 s after it for a second key.
+//
+// Nothing is typed before the first prompt, as in zsh's own Test/comptest, and
+// the terminal is drained on every poll so the shell can never block writing to
+// it. A timeout prints what the shell printed: on 2026-12-06 a pre-push run
+// failed with "never answered" alone, and ~760 reruns under load never did.
 //
 // Arguments: the completion file, the install form (fpath or eval), a scratch
 // file, then one input per completion to try. Prints the registered function
@@ -172,23 +178,28 @@ zmodload zsh/zpty || exit 3
 file=$1 mode=$2 out=$3; shift 3
 dir=${file:h}; name=${${file:t}#_}
 : > $out
-zpty Z "zsh -f" || exit 3
+export PS1='<PROMPT>'
+zpty -b Z "zsh -f" || exit 3
+tty=
 w() { zpty -w Z "$1" }
-await() { local i; for i in {1..200}; do [[ $(wc -l < $out) -ge $1 ]] && return 0; sleep 0.1; done; return 1 }
-w 'PS1="%% "'
-w 'setopt nonomatch; unsetopt beep; zstyle ":completion:*" menu no'
+drain() { local c; while zpty -rt Z c; do tty+=$c; done }
+fail() { drain; print -r -- "$1; the shell printed: ${(q+)tty}"; zpty -d Z; exit 4 }
+await() { local i; for i in {1..200}; do drain; [[ $(wc -l < $out) -ge $1 ]] && return 0; sleep 0.1; done; return 1 }
+for i in {1..200}; do drain; [[ $tty == *'<PROMPT>'* ]] && break; sleep 0.1; done
+[[ $tty == *'<PROMPT>'* ]] || fail "the harness shell never prompted"
+w 'KEYTIMEOUT=1; setopt nonomatch; unsetopt beep; zstyle ":completion:*" menu no'
 w "_dump() { print -r -- \"\$BUFFER\" >> $out; BUFFER=''; CURSOR=0 }"
 w 'zle -N _dump; bindkey "^X" _dump'
 [[ $mode == fpath ]] && w "fpath=($dir \$fpath)"
 w 'autoload -Uz compinit && compinit -u -d /dev/null'
 [[ $mode == eval ]] && w "eval \"\$(cat $file)\""
 w "print -r -- \"registered=\${_comps[$name]}\" >> $out"
-await 1 || { print -r -- "the harness shell never answered"; zpty -d Z; exit 4 }
+await 1 || fail "the harness shell never answered"
 n=1
 for in; do
 	zpty -w -n Z "$in"$'\t\C-x'
 	(( n++ ))
-	await $n || { print -r -- "TIMEOUT completing: $in"; break }
+	await $n || { drain; print -r -- "TIMEOUT completing: $in; the shell printed: ${(q+)tty}"; break }
 done
 zpty -d Z
 cat $out

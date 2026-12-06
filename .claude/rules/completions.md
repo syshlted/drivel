@@ -52,7 +52,11 @@ carry it.
    asserts `$_comps[prog]` first: with nothing registered every completion below
    falls back to filenames and the case "passes" for the wrong reason. No sleeps
    are needed — ZLE handles keys in order, so the TAB has been processed by the
-   time the dump widget runs. `TestZshEvalFormIsSilent` covers the same bug
+   time the dump widget runs. Nothing is typed before the child's first prompt
+   (as zsh's own `Test/comptest` does), and a timeout prints what the child
+   printed: the one failure seen, in a pre-push run on 2026-12-06, said only
+   "never answered" and did not recur in ~760 runs under load.
+   `TestZshEvalFormIsSilent` covers the same bug
    without a terminal, so it still guards where zpty is unavailable. Both were
    confirmed to fail against the unguarded tail.
 
